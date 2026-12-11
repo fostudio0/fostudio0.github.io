@@ -4,32 +4,22 @@ import Link from "next/link";
 import { useEffect, type CSSProperties } from "react";
 import { AppStats } from "@/components/AppsSection";
 import { SiteHeader } from "@/components/HeroSection";
-import { InteractiveAppPrototype } from "@/components/InteractiveAppPrototypes";
+import { Reveal } from "@/components/Reveal";
 import { SiteFooter } from "@/components/SiteFooter";
+import { StoreLinks } from "@/components/StoreLinks";
 import { getAppPageBySlug } from "@/data/app-pages";
 import { useLocale } from "@/i18n/locale-context";
-import type { Screenshot } from "@/lib/screenshots";
 
 type AppDetailPageProps = {
   slug: string;
-  screenshots: Screenshot[];
 };
 
-function PlayIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="app-detail-play-icon">
-      <path d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l9.4-9.7L3.6 2.3zm10.5 10.8 2.6 2.7-11.6 6.6 9-9.3zm0-2.2-9-9.3 11.6 6.6-2.6 2.7zm3.9-2.1 3 1.7c.9.5.9 1.4 0 1.9l-3 1.7-2.9-2.6 2.9-2.7z" />
-    </svg>
-  );
-}
-
-export function AppDetailPage({ slug, screenshots }: AppDetailPageProps) {
+export function AppDetailPage({ slug }: AppDetailPageProps) {
   const { locale, messages } = useLocale();
   const page = getAppPageBySlug(slug);
   const app = messages.apps.items.find((item) => item.slug === slug);
   const copy = page?.copy[locale];
   const strings = messages.appPage;
-  const numberLocale = locale === "tr" ? "tr-TR" : "en-US";
 
   useEffect(() => {
     if (app && copy) {
@@ -44,129 +34,78 @@ export function AppDetailPage({ slug, screenshots }: AppDetailPageProps) {
     return null;
   }
 
-  const heroShot = screenshots.find((shot) => shot.height > shot.width);
   const otherApps = messages.apps.items.filter((item) => item.slug && item.slug !== slug);
-  const accentStyle = { "--app-accent": page.accent } as CSSProperties;
-
-  const downloadButton = (
-    <a href={app.href} target="_blank" rel="noopener noreferrer" className="app-detail-download">
-      <PlayIcon />
-      {strings.download}
-    </a>
-  );
 
   return (
-    <div className="page app-detail" style={accentStyle}>
+    <div className="page" style={{ "--app-accent": page.accent } as CSSProperties}>
       <SiteHeader brand={messages.header.brand} />
       <main>
-        <section className="page-shell app-detail-hero">
-          <div className="app-detail-hero-copy">
-            <a href="/#apps" className="policy-back-link">
+        <section className="page-shell detail-hero">
+          <div className="detail-copy">
+            <Link href="/#apps" className="policy-back-link">
               ← {strings.backHome}
-            </a>
-            <img src={app.icon} alt={app.alt} className="app-detail-icon" width={96} height={96} />
-            <span className="app-detail-category">{copy.category}</span>
-            <h1 className="app-detail-title">{app.name}</h1>
+            </Link>
+            <p className="app-category">{copy.category}</p>
+            <h1 className="detail-title">{app.name}</h1>
             <AppStats
               app={app}
               reviewsLabel={messages.apps.reviewsLabel}
               downloadsLabel={messages.apps.downloadsLabel}
-              numberLocale={numberLocale}
+              numberLocale={locale === "tr" ? "tr-TR" : "en-US"}
             />
-            <p className="app-detail-tagline">{copy.tagline}</p>
-            <p className="app-detail-intro">{copy.intro}</p>
-            {downloadButton}
+            <p className="app-tagline">{copy.tagline}</p>
+            <p className="detail-intro">{copy.intro}</p>
+            <StoreLinks app={app} soonLabel={messages.apps.soonLabel} />
           </div>
-          {heroShot ? (
-            <img
-              src={heroShot.src}
-              alt={`${app.name} ${strings.screenshotAlt}`}
-              width={heroShot.width}
-              height={heroShot.height}
-              className="app-detail-hero-shot"
-            />
-          ) : null}
-        </section>
-
-        {/* Live Interactive Prototype Showcase */}
-        <section className="app-detail-prototype-section">
-          <div className="page-shell">
-            <div className="section-heading" style={{ marginBottom: "2rem" }}>
-              <span className="app-detail-category" style={{ marginBottom: "0.5rem" }}>
-                {locale === "tr" ? "Canlı Deneyim" : "Live Experience"}
-              </span>
-              <h2 className="section-title">
-                {locale === "tr" ? "Uygulamayı Doğrudan Deneyin" : "Try the Interactive Prototype"}
-              </h2>
-              <p className="section-subtitle">
-                {locale === "tr"
-                  ? "Aşağıdaki interaktif prototip ile temel akışı hemen test edin, ardından Google Play'den indirin."
-                  : "Test the core app workflow using the interactive prototype below, then download on Google Play."}
-              </p>
-            </div>
-
-            <div className="app-detail-proto-wrapper">
-              <InteractiveAppPrototype slug={slug} app={app} locale={locale} />
-            </div>
+          <div className="detail-art">
+            <div className="orbit-ring" />
+            <div className="orbit-ring orbit-ring-inner" />
+            <img src={app.icon} alt={app.alt} width={148} height={148} />
           </div>
         </section>
 
-        <section className="app-detail-band">
-          <div className="page-shell">
-            <h2 className="section-title app-detail-section-title">{strings.featuresTitle}</h2>
-            <div className="app-detail-features">
-              {copy.features.map((feature) => (
-                <div key={feature.title} className="app-detail-feature">
-                  <span className="app-detail-feature-icon" aria-hidden="true">
-                    {feature.emoji}
-                  </span>
-                  <h3>{feature.title}</h3>
-                  <p>{feature.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {screenshots.length > 0 ? (
-          <section className="app-detail-section">
-            <div className="page-shell">
-              <h2 className="section-title app-detail-section-title">{strings.screenshotsTitle}</h2>
-              <div className="app-detail-shots">
-                {screenshots.map((shot, index) => (
-                  <img
-                    key={shot.src}
-                    src={shot.src}
-                    alt={`${app.name} ${strings.screenshotAlt} ${index + 1}`}
-                    width={shot.width}
-                    height={shot.height}
-                    loading="lazy"
-                  />
+        <section className="detail-band">
+          <div className="page-shell detail-why">
+            <Reveal>
+              <h2 className="section-title">{messages.apps.whyLabel}</h2>
+              <p>{copy.purpose}</p>
+            </Reveal>
+            <Reveal index={1}>
+              <h2 className="section-title">{messages.apps.audienceLabel}</h2>
+              <ul className="detail-audience">
+                {copy.audience.map((item) => (
+                  <li key={item}>{item}</li>
                 ))}
-              </div>
-            </div>
-          </section>
-        ) : null}
+              </ul>
+            </Reveal>
+          </div>
+        </section>
 
-        <section className="app-detail-section">
-          <div className="page-shell">
-            <h2 className="section-title app-detail-section-title">{strings.audienceTitle}</h2>
-            <div className="app-detail-audience">
-              {copy.audience.map((item) => (
-                <span key={item}>{item}</span>
-              ))}
-            </div>
+        <section className="page-shell detail-section">
+          <Reveal>
+            <h2 className="section-title">{strings.featuresTitle}</h2>
+          </Reveal>
+          <div className="detail-features">
+            {copy.features.map((feature, index) => (
+              <Reveal key={feature.title} index={index % 3} className="detail-feature">
+                <span className="detail-feature-icon" aria-hidden="true">
+                  {feature.emoji}
+                </span>
+                <h3>{feature.title}</h3>
+                <p>{feature.text}</p>
+              </Reveal>
+            ))}
           </div>
         </section>
 
         <section className="page-shell">
-          <div className="app-detail-cta">
-            <h2>
+          <Reveal className="detail-cta">
+            <h2 className="section-title">
               {app.name} {strings.ctaTitle}
             </h2>
             <p>{copy.closing}</p>
-            {downloadButton}
-            <p className="app-detail-cta-links">
+            <StoreLinks app={app} soonLabel={messages.apps.soonLabel} />
+            <p className="detail-links">
               <Link href="/legal-documents/">{strings.legalDocuments}</Link>
               {page.website ? (
                 <>
@@ -177,15 +116,17 @@ export function AppDetailPage({ slug, screenshots }: AppDetailPageProps) {
                 </>
               ) : null}
             </p>
-          </div>
+          </Reveal>
 
-          <h2 className="section-title app-detail-section-title">{strings.otherAppsTitle}</h2>
-          <div className="app-detail-others">
-            {otherApps.map((item) => (
-              <Link key={item.appId} href={`/apps/${item.slug}/`} className="app-detail-other">
-                <img src={item.icon} alt="" width={44} height={44} />
-                <span>{item.name}</span>
-              </Link>
+          <h2 className="section-title">{strings.otherAppsTitle}</h2>
+          <div className="detail-others">
+            {otherApps.map((item, index) => (
+              <Reveal key={item.appId} index={index}>
+                <Link href={`/apps/${item.slug}/`} className="detail-other">
+                  <img src={item.icon} alt="" width={44} height={44} />
+                  <span>{item.name}</span>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </section>

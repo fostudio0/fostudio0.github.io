@@ -11,6 +11,7 @@ export type AppPageCopy = {
   short: string;
   tagline: string;
   intro: string;
+  purpose: string;
   features: AppFeature[];
   audience: string[];
   closing: string;
@@ -36,6 +37,8 @@ export const APP_PAGES: AppPageContent[] = [
         tagline: "Uydu verisini tarlanız için sade tavsiyelere dönüştürür.",
         intro:
           "AgroPulse ile tarlanızı haritada işaretlemeniz yeterli. Uydu görüntülerinden bitki sağlığını, toprak nemini ve yağışı takip eder; ne zaman sulamanız gerektiğini sade bir dille söyler. Masraf ve satışlarınızı kaydederek sezon sonunda elinize ne kaldığını görürsünüz.",
+        purpose:
+          "Uydu verisi herkese açık ama okuması zor. Çiftçinin uzman olmadan da suyunu, emeğini ve parasını doğru yere harcayabilmesi için yaptık.",
         features: [
           { emoji: "🛰️", title: "Uydudan bitki sağlığı", text: "Uydu görüntülerinden hesaplanan yeşillik puanı ile ürününüzün durumunu görün." },
           { emoji: "💧", title: "Toprak nemi", text: "Üst toprak ve kök bölgesi için uydu ölçümleri." },
@@ -53,6 +56,8 @@ export const APP_PAGES: AppPageContent[] = [
         tagline: "Turns satellite data into simple advice for your field.",
         intro:
           "With AgroPulse you just mark your field on the map. It tracks crop health, soil moisture and rainfall from satellite imagery and tells you in plain language when to irrigate. Log your costs and sales to see what you actually earned at the end of the season.",
+        purpose:
+          "Satellite data is out there, but it is hard to read. We built this so farmers can put water, effort and money in the right place without being experts.",
         features: [
           { emoji: "🛰️", title: "Crop health from satellite", text: "See how your crop is doing with a greenness score computed from satellite imagery." },
           { emoji: "💧", title: "Soil moisture", text: "Satellite readings for topsoil and the root zone." },
@@ -77,6 +82,8 @@ export const APP_PAGES: AppPageContent[] = [
         tagline: "Telefonu cebinden çıkarma. Bileğini kaldır, yeter.",
         intro:
           "My Codes, Wear OS akıllı saatler için geliştirilmiş bir QR kod cüzdanı ve tarayıcısıdır. Biniş kartları, biletler, sadakat kartları ve dijital kartvizitler saatinizde durur; internet olmasa bile tek dokunuşla açılır.",
+        purpose:
+          "Bilet ya da kart göstermek için her seferinde telefonu çıkarıp aramak zahmetli. Kodlarınız hep elinizin altında olsun diye yaptık.",
         features: [
           { emoji: "⌚", title: "Wear OS için tasarlandı", text: "Küçük ekrana özel, akıcı ve sezgisel bir deneyim." },
           { emoji: "📷", title: "Saatten QR tarama", text: "QR kodlarını doğrudan saatinizle hızlı ve doğru tarayın." },
@@ -94,6 +101,8 @@ export const APP_PAGES: AppPageContent[] = [
         tagline: "Leave your phone in your pocket. Just raise your wrist.",
         intro:
           "My Codes is a QR code wallet and scanner built for Wear OS smartwatches. Boarding passes, tickets, loyalty cards and digital business cards live on your watch and open with a single tap, even offline.",
+        purpose:
+          "Digging out your phone every time you need to show a ticket or card is a hassle. We built this so your codes are always within reach.",
         features: [
           { emoji: "⌚", title: "Built for Wear OS", text: "A smooth, intuitive experience designed for the small screen." },
           { emoji: "📷", title: "Scan from your watch", text: "Scan QR codes quickly and accurately, right from your wrist." },
@@ -118,6 +127,8 @@ export const APP_PAGES: AppPageContent[] = [
         tagline: "Her gün bir halka. Zinciri kırma.",
         intro:
           "Zinciri Kırma, kanıtlanmış “zinciri kırma” yöntemine dayanan bir alışkanlık takipçisidir. Hedefinizi belirleyin, her gün küçük bir adım atın ve takvimde uzayan zincirinizi izleyin. Zincir uzadıkça bırakmak zorlaşır.",
+        purpose:
+          "Alışkanlıklar çoğu zaman isteksizlikten değil, takip edilmediği için yarım kalır. İlerlemenizi gözünüzün önüne koyup devam etmeyi kolaylaştırmak için yaptık.",
         features: [
           { emoji: "🎯", title: "Net hedefler", text: "Ulaşmak istediğiniz hedefi ve ona götürecek adımları tanımlayın." },
           { emoji: "📅", title: "Görsel takvim zinciri", text: "Tamamladığınız her günü işaretleyin; kesintisiz zinciriniz motivasyonunuz olsun." },
@@ -135,6 +146,8 @@ export const APP_PAGES: AppPageContent[] = [
         tagline: "One link a day. Don't break the chain.",
         intro:
           "Keep the Chain is a habit tracker built on the proven “don't break the chain” method. Set a goal, take a small step every day and watch your chain grow on the calendar. The longer it gets, the harder it is to stop.",
+        purpose:
+          "Habits often fade because nobody tracks them, not for lack of will. We built this to keep your progress in sight and make it easier to carry on.",
         features: [
           { emoji: "🎯", title: "Clear goals", text: "Define what you want to achieve and the steps that get you there." },
           { emoji: "📅", title: "Visual calendar chain", text: "Mark every day you complete; your unbroken chain becomes your motivation." },
@@ -159,6 +172,8 @@ export const APP_PAGES: AppPageContent[] = [
         tagline: "İnternette daha güvenli, daha bilinçli, daha huzurlu gezinin.",
         intro:
           "Ulgen, ziyaret ettiğiniz bağlantıları anlık olarak analiz eden modern bir tarayıcıdır. Kimlik avı (phishing), zararlı yazılım ve riskli sitelere karşı sizi önceden uyarır; verilerinizi ise hiç toplamaz.",
+        purpose:
+          "Tek bir yanlış bağlantı hesabınıza ya da paranıza mal olabilir. Teknik bilgisi olmayanlar da güvenle gezinebilsin diye yaptık.",
         features: [
           { emoji: "🔍", title: "Gerçek zamanlı link analizi", text: "Açtığınız her bağlantı anında kontrol edilir; şüpheli içerikte uyarı alırsınız." },
           { emoji: "🛡️", title: "Phishing ve zararlı site koruması", text: "Kimlik avı ve zararlı yazılım barındıran sitelere karşı ek bir koruma katmanı." },
@@ -176,6 +191,8 @@ export const APP_PAGES: AppPageContent[] = [
         tagline: "Browse safer, smarter and with peace of mind.",
         intro:
           "Ulgen is a modern browser that analyses the links you visit in real time. It warns you in advance about phishing, malware and risky sites, and it never collects your data.",
+        purpose:
+          "One wrong link can cost you an account or your money. We built this so people without technical knowledge can browse safely too.",
         features: [
           { emoji: "🔍", title: "Real-time link analysis", text: "Every link you open is checked instantly; suspicious content triggers a warning." },
           { emoji: "🛡️", title: "Phishing and malware protection", text: "An extra layer of protection against phishing and malware sites." },
@@ -201,6 +218,8 @@ export const APP_PAGES: AppPageContent[] = [
         tagline: "Aracınızın tüm bakım geçmişi tek bir QR kodda.",
         intro:
           "Tulparım, kâğıt servis defterinin dijital ve doğrulanmış halidir. Sürücüler bakımlarını tek yerde tutar; QR kodu okutan herkes aracın gerçek geçmişini görür. Servisler ve filolar ise tüm araçlarını tek panelden yönetir.",
+        purpose:
+          "Kâğıt servis defteri kaybolur, geçmişi kanıtlamak zorlaşır. Sürücü, servis ve alıcı aynı güvenilir kayda baksın diye yaptık.",
         features: [
           { emoji: "📱", title: "QR ile doğrulanmış geçmiş", text: "Aracınızın QR kodunu okutan alıcı ya da servis, doğrulanmış bakım geçmişini anında görür." },
           { emoji: "🧾", title: "Tüm kayıtlar tek yerde", text: "Yağ, lastik, onarım, parça… Kaybolan fatura ve defter derdine son." },
@@ -218,6 +237,8 @@ export const APP_PAGES: AppPageContent[] = [
         tagline: "Your vehicle's entire service history in a single QR code.",
         intro:
           "Tulparım is the digital, verified version of the paper service book. Drivers keep every service in one place and anyone who scans the QR code sees the vehicle's real history. Workshops and fleets manage all their vehicles from one dashboard.",
+        purpose:
+          "Paper service books get lost and history becomes hard to prove. We built this so drivers, workshops and buyers all see the same reliable record.",
         features: [
           { emoji: "📱", title: "QR-verified history", text: "Buyers or workshops scan your vehicle's QR code and see its verified service history instantly." },
           { emoji: "🧾", title: "Every record in one place", text: "Oil, tyres, repairs, parts… no more lost invoices or service books." },
@@ -242,6 +263,8 @@ export const APP_PAGES: AppPageContent[] = [
         tagline: "Yazılım çözümleriyle akıllı laboratuvar ekipmanları.",
         intro:
           "StellNex, ince film araştırmalarında kullanılan döndürme kaplama (spin coating) cihazını telefonunuzdan kontrol etmenizi sağlar. OLED, OPV, perovskit, OFET, TFT, grafen/2D ve sensör çalışmaları için ergonomik, düşük maliyetli ve homojen film üreten bir sistem sunar.",
+        purpose:
+          "İnce film kaplama cihazları pahalı ve kullanımı zahmetli. Laboratuvarlar daha ekonomik ve kolay bir sisteme ulaşsın diye yaptık.",
         features: [
           { emoji: "📶", title: "Bluetooth ile kablosuz kontrol", text: "Arduino tabanlı cihazı telefondan yönetin; kapalı ortam düzeneklerinde bile rahatça kullanın." },
           { emoji: "🧪", title: "Vakumsuz cam tutucu", text: "Vakum yerine cam boyutunda özel kanallar; filmin yapısı ve homojenliği bozulmaz." },
@@ -259,6 +282,8 @@ export const APP_PAGES: AppPageContent[] = [
         tagline: "Smart lab equipment with software solutions.",
         intro:
           "StellNex lets you control a spin coating device, used in thin-film research, from your phone. It offers an ergonomic, low-cost system that produces homogeneous films for OLED, OPV, perovskite, OFET, TFT, graphene/2D and sensor research.",
+        purpose:
+          "Thin-film coating equipment is expensive and awkward to use. We built this to give labs a simpler, more affordable system.",
         features: [
           { emoji: "📶", title: "Wireless Bluetooth control", text: "Run the Arduino-based device from your phone, even inside sealed setups." },
           { emoji: "🧪", title: "Vacuum-free substrate holder", text: "Custom glass-sized channels instead of vacuum keep the film structure and uniformity intact." },
@@ -283,6 +308,8 @@ export const APP_PAGES: AppPageContent[] = [
         tagline: "Dört farklı oyun, tek uygulama, sınırsız emoji eğlencesi.",
         intro:
           "Emoji Arcade; bulmaca, eşleştirme, koşu ve birleştirme oyunlarını tek bir uygulamada toplar. Kısa molalarda da uzun oyun seanslarında da canınız ne isterse onu oynayın, rekorlarınızı kırın.",
+        purpose:
+          "Her oyun için ayrı uygulama indirmek gereksiz. Kısa molalarda canınızın istediği oyun tek yerde olsun diye yaptık.",
         features: [
           { emoji: "🧩", title: "Emoji Sort", text: "Renkli emojileri doğru kutulara yerleştir, hamlelerini planla, zorlaşan bölümleri geç." },
           { emoji: "💥", title: "Emoji Blast", text: "Aynı emojileri eşleştir, zincirleme patlamalar ve güçlendiricilerle en yüksek skoru yap." },
@@ -300,6 +327,8 @@ export const APP_PAGES: AppPageContent[] = [
         tagline: "Four games, one app, endless emoji fun.",
         intro:
           "Emoji Arcade brings puzzle, match, runner and merge games together in one app. Play whatever you feel like, in a quick break or a long session, and beat your records.",
+        purpose:
+          "You shouldn't need a separate app for every game. We built this to keep quick-break games in one place.",
         features: [
           { emoji: "🧩", title: "Emoji Sort", text: "Place colourful emojis in the right boxes, plan your moves and clear harder levels." },
           { emoji: "💥", title: "Emoji Blast", text: "Match emojis and chase high scores with chain blasts and power-ups." },
@@ -324,6 +353,8 @@ export const APP_PAGES: AppPageContent[] = [
         tagline: "Konya'yı adım adım, 3D haritada keşfet!",
         intro:
           "Konya Macerası, gerçek GPS radarı ve 3D açık dünya haritasıyla şehri bir oyuna dönüştürür. Tarihi mekânlara yaklaşın, onları keşif defterinize ekleyin, XP kazanın ve Selçuklu rozetlerini toplayın. Ücretsiz, reklamsız ve 6 yaş üstü aile dostu.",
+        purpose:
+          "Şehrin tarihi çoğu zaman yanından geçip gidilen bir ayrıntı. Konya'yı yürüyerek ve eğlenerek tanıtmak için yaptık.",
         features: [
           { emoji: "📡", title: "Canlı GPS radarı", text: "120 metre hassasiyetle çevrenizdeki keşfedilecek noktaları gösterir." },
           { emoji: "🗺️", title: "3D açık dünya Konya", text: "Şehri 3D haritada gezin, sokak sokak yeni yerler bulun." },
@@ -341,6 +372,8 @@ export const APP_PAGES: AppPageContent[] = [
         tagline: "Discover Konya step by step on a 3D map!",
         intro:
           "Konya Macerası turns the city into a game with a real GPS radar and a 3D open-world map. Get close to historic sites, add them to your discovery log, earn XP and collect Seljuk badges. Free, ad-free and family friendly for ages 6+.",
+        purpose:
+          "A city's history is easy to walk past. We built this to help people get to know Konya on foot, while having fun.",
         features: [
           { emoji: "📡", title: "Live GPS radar", text: "Shows nearby places to discover with 120-metre precision." },
           { emoji: "🗺️", title: "3D open-world Konya", text: "Roam the city on a 3D map and find new places street by street." },

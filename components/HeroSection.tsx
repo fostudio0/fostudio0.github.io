@@ -1,7 +1,8 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
+import { CountUp } from "@/components/CountUp";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { HeroAnimatedTitle } from "@/components/HeroAnimatedTitle";
-import { HeroStatGrid } from "@/components/HeroStatGrid";
 import { LogoMark } from "@/components/LogoMark";
 import type { AppItem } from "@/lib/play-apps";
 import type { Messages } from "@/i18n/messages";
@@ -31,45 +32,70 @@ export function SiteHeader({ brand, wordmark }: SiteHeaderProps) {
 }
 
 export type HeroStat = {
-  value: string;
+  value: number;
   label: string;
+  fractionDigits?: number;
+  suffix?: string;
 };
 
 type HeroSectionProps = {
   hero: Messages["hero"];
   stats: HeroStat[];
   apps: AppItem[];
+  numberLocale: string;
 };
 
-export function HeroSection({ hero, stats, apps }: HeroSectionProps) {
-  const showcaseApps = apps.slice(0, 5);
-
+export function HeroSection({ hero, stats, apps, numberLocale }: HeroSectionProps) {
   return (
     <section className="hero">
-      <div className="page-shell hero-grid">
-        <div className="hero-copy">
-          <HeroAnimatedTitle titles={hero.titles} />
-          <p className="hero-subtitle">{hero.subtitle}</p>
-          <a href="#apps" className="hero-cta">
-            {hero.cta}
-            <span aria-hidden="true">↓</span>
-          </a>
+      <div className="page-shell">
+        <div className="hero-grid">
+          <div>
+            <HeroAnimatedTitle titles={hero.titles} />
+            <p className="hero-subtitle">{hero.subtitle}</p>
+            <a href="#apps" className="hero-cta">
+              {hero.cta}
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <div className="orbit">
+            <div className="orbit-ring" />
+            <div className="orbit-ring orbit-ring-inner" />
+            <LogoMark className="orbit-logo" decorative />
+            {apps.map((app, index) => {
+              const angle = (index / apps.length) * 2 * Math.PI - Math.PI / 2;
+              const style = {
+                "--x": Math.cos(angle).toFixed(3),
+                "--y": Math.sin(angle).toFixed(3),
+                "--i": index,
+              } as CSSProperties;
+
+              return (
+                <div key={app.appId} className="orbit-item" style={style}>
+                  <a href={`#${app.slug ?? "apps"}`} aria-label={app.name}>
+                    <img src={app.icon} alt="" width={76} height={76} />
+                  </a>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="hero-panel">
-          <div className="hero-panel-card">
-            <div className="hero-showcase">
-              <LogoMark className="hero-showcase-logo" decorative />
-              <div className="hero-app-icons">
-                {showcaseApps.map((app) => (
-                  <div key={app.href} className="hero-app-icon">
-                    <img src={app.icon} alt="" />
-                  </div>
-                ))}
+        <div className="hero-stats">
+          {stats.map((stat) => (
+            <div key={stat.label} className="hero-stat">
+              <div className="hero-stat-value">
+                <CountUp
+                  value={stat.value}
+                  locale={numberLocale}
+                  fractionDigits={stat.fractionDigits}
+                  suffix={stat.suffix}
+                />
               </div>
+              <div className="hero-stat-label">{stat.label}</div>
             </div>
-            <HeroStatGrid stats={stats} />
-          </div>
+          ))}
         </div>
       </div>
     </section>

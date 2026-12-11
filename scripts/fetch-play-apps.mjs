@@ -6,6 +6,7 @@ import gplay from "google-play-scraper";
 const DEV_ID = "6929581014777072329";
 const DEVELOPER_URL =
   "https://play.google.com/store/apps/dev?id=6929581014777072329";
+const APPLE_DEVELOPER_ID = "6840634721";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUTPUT_PATH = path.join(__dirname, "..", "data", "play-apps.json");
 
@@ -98,7 +99,43 @@ async function fetchAppDetail(appId, lang, country) {
   return gplay.app({ appId, lang, country });
 }
 
+async function fetchIosLinks() {
+  const links = new Map();
+  for (const country of ["tr", "us"]) {
+    const response = await fetch(
+      `https://itunes.apple.com/lookup?id=${APPLE_DEVELOPER_ID}&entity=software&limit=200&country=${country}`,
+      { signal: AbortSignal.timeout(15000) },
+    );
+    if (!response.ok) {
+      throw new Error(`App Store lookup failed with status ${response.status}`);
+    }
+    const { results } = await response.json();
+    if (!results?.length) {
+      throw new Error("App Store lookup returned no results");
+    }
+    for (const item of results) {
+      if (item.bundleId && !links.has(item.bundleId)) {
+        links.set(item.bundleId, `https://apps.apple.com/app/id${item.trackId}`);
+      }
+    }
+  }
+  return links;
+}
+
+function readSavedIosLinks() {
+  if (!fs.existsSync(OUTPUT_PATH)) {
+    return new Map();
+  }
+  const saved = JSON.parse(fs.readFileSync(OUTPUT_PATH, "utf8"));
+  return new Map(saved.apps.map((app) => [app.appId, app.iosHref ?? null]));
+}
+
 async function main() {
+  const iosLinks = await fetchIosLinks().catch((error) => {
+    console.warn(`Keeping saved App Store links: ${error.message}`);
+    return readSavedIosLinks();
+  });
+
   const [enDeveloperApps, trDeveloperApps] = await Promise.all([
     fetchDeveloperApps("en", "us"),
     fetchDeveloperApps("tr", "tr"),
@@ -129,6 +166,7 @@ async function main() {
       return {
         appId,
         href: primaryDeveloperApp.url,
+        iosHref: iosLinks.get(appId) ?? null,
         icon: primaryDeveloperApp.icon,
         alt: primaryDeveloperApp.title,
         en: mapLocaleApp(enSource, enDetail),

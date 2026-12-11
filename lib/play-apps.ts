@@ -8,6 +8,7 @@ export type AppItem = {
   name: string;
   description: string;
   href: string;
+  iosHref: string | null;
   icon: string;
   alt: string;
   score: number | null;
@@ -39,6 +40,7 @@ export type PlayAppsCatalog = {
   apps: Array<{
     appId: string;
     href: string;
+    iosHref: string | null;
     icon: string;
     alt: string;
     en: LocaleAppData;
@@ -61,6 +63,7 @@ export function getLocalizedApps(locale: Locale): AppItem[] {
       name: app[locale].name,
       description: page?.copy[locale].short ?? app[locale].description,
       href: app.href,
+      iosHref: app.iosHref,
       icon: app.icon,
       alt: app[locale].name,
       score: app[locale].score,

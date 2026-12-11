@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://fostudio0.github.io"),
   title: "FO Studio",
-  description: "Independent studio designing and building Android applications.",
+  description: "Independent studio designing and building Android and iOS apps.",
   manifest: "/site.webmanifest",
   robots: {
     index: true,
@@ -38,6 +38,9 @@ export default function RootLayout({
   return (
     <html lang="tr" suppressHydrationWarning>
       <body>
+        <script
+          dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }}
+        />
         <AppProviders>{children}</AppProviders>
       </body>
     </html>

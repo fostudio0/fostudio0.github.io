@@ -5,10 +5,11 @@ const SITE = "https://fostudio0.github.io";
 
 export const metadata: Metadata = {
   title: "FO Studio",
-  description: "Independent studio designing and building Android applications.",
+  description: "Independent studio designing and building Android and iOS apps.",
   keywords: [
     "FO Studio",
     "Android",
+    "iOS",
     "uygulama geliştirme",
     "QR kod",
     "zincir kırma",
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     alternateLocale: "en_US",
     siteName: "FO Studio",
     title: "FO Studio",
-    description: "Independent studio designing and building Android applications.",
+    description: "Independent studio designing and building Android and iOS apps.",
     url: `${SITE}/`,
     images: [
       {
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "FO Studio",
-    description: "Independent studio designing and building Android applications.",
+    description: "Independent studio designing and building Android and iOS apps.",
     images: [`${SITE}/og-banner.svg`],
   },
 };

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { AppDetailPage } from "@/components/AppDetailPage";
 import { APP_PAGES, getAppPageBySlug } from "@/data/app-pages";
 import { getLocalizedApp } from "@/lib/play-apps";
-import { getScreenshots } from "@/lib/screenshots";
 
 const SITE = "https://fostudio0.github.io";
 
@@ -68,11 +67,11 @@ export default async function AppPage({ params }: AppPageProps) {
     "@type": "MobileApplication",
     name: app.name,
     description: page.copy.tr.short,
-    operatingSystem: "Android",
+    operatingSystem: app.iosHref ? "Android, iOS" : "Android",
     applicationCategory: page.copy.en.category,
     image: app.icon,
     url: `${SITE}/apps/${slug}/`,
-    installUrl: app.href,
+    installUrl: app.iosHref ? [app.href, app.iosHref] : app.href,
     offers: { "@type": "Offer", price: "0", priceCurrency: "TRY" },
     publisher: { "@id": `${SITE}/#organization` },
     ...(app.score && app.ratings
@@ -92,7 +91,7 @@ export default async function AppPage({ params }: AppPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <AppDetailPage slug={slug} screenshots={getScreenshots(slug)} />
+      <AppDetailPage slug={slug} />
     </>
   );
 }

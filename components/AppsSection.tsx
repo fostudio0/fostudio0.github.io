@@ -1,4 +1,10 @@
+"use client";
+
 import Link from "next/link";
+import type { CSSProperties, PointerEvent } from "react";
+import { Reveal } from "@/components/Reveal";
+import { StoreLinks } from "@/components/StoreLinks";
+import { getAppPageByAppId } from "@/data/app-pages";
 import type { AppItem } from "@/lib/play-apps";
 import type { PageMessages } from "@/i18n/messages";
 
@@ -32,9 +38,7 @@ export function AppStats({
     <div className="app-meta">
       {hasRating ? (
         <span className="app-meta-item app-meta-rating">
-          <span className="app-meta-star" aria-hidden="true">
-            ★
-          </span>
+          <span aria-hidden="true">★</span>
           <span>{app.scoreText}</span>
         </span>
       ) : null}
@@ -57,52 +61,80 @@ type AppsSectionProps = {
   locale: "tr" | "en";
 };
 
+function trackPointer(event: PointerEvent<HTMLElement>) {
+  const bounds = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty("--mx", `${event.clientX - bounds.left}px`);
+  event.currentTarget.style.setProperty("--my", `${event.clientY - bounds.top}px`);
+}
+
 export function AppsSection({ apps, locale }: AppsSectionProps) {
   const numberLocale = locale === "tr" ? "tr-TR" : "en-US";
+  const items = [...apps.items].sort(
+    (a, b) => Number(b.iosHref != null) - Number(a.iosHref != null),
+  );
 
   return (
     <section id="apps" className="apps-section">
       <div className="page-shell">
-        <div className="section-heading">
+        <Reveal className="section-heading">
           <h2 className="section-title">{apps.title}</h2>
           <p className="section-subtitle">{apps.subtitle}</p>
-        </div>
+        </Reveal>
 
-        <div className="apps-list">
-          {apps.items.map((app) => {
-            const cardInner = (
-              <>
-                <img src={app.icon} alt={app.alt} className="app-icon" />
-                <div className="app-copy">
-                  <h3 className="app-name">{app.name}</h3>
+        <div className="apps-grid">
+          {items.map((app, index) => {
+            const page = getAppPageByAppId(app.appId);
+            if (!page) {
+              return null;
+            }
+            const copy = page.copy[locale];
+
+            return (
+              <Reveal key={app.appId} index={index % 2}>
+                <article
+                  id={page.slug}
+                  className="app-card"
+                  style={{ "--app-accent": page.accent } as CSSProperties}
+                  onPointerMove={trackPointer}
+                >
+                  <div className="app-card-head">
+                    <img src={app.icon} alt="" className="app-icon" width={76} height={76} />
+                    <div>
+                      <p className="app-category">{copy.category}</p>
+                      <h3 className="app-name">
+                        <Link href={`/apps/${page.slug}/`}>{app.name}</Link>
+                      </h3>
+                    </div>
+                  </div>
                   <AppStats
                     app={app}
                     reviewsLabel={apps.reviewsLabel}
                     downloadsLabel={apps.downloadsLabel}
                     numberLocale={numberLocale}
                   />
-                  <p className="app-description">{app.description}</p>
-                </div>
-                <span className="app-action">
-                  {app.slug ? apps.detailsLabel : apps.storeLabel} →
-                </span>
-              </>
-            );
-
-            return app.slug ? (
-              <Link key={app.href} href={`/apps/${app.slug}/`} className="app-card">
-                {cardInner}
-              </Link>
-            ) : (
-              <a
-                key={app.href}
-                href={app.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="app-card"
-              >
-                {cardInner}
-              </a>
+                  <p className="app-tagline">{copy.tagline}</p>
+                  <dl className="app-facts">
+                    <div>
+                      <dt>{apps.whatLabel}</dt>
+                      <dd>{copy.short}</dd>
+                    </div>
+                    <div>
+                      <dt>{apps.whyLabel}</dt>
+                      <dd>{copy.purpose}</dd>
+                    </div>
+                    <div>
+                      <dt>{apps.audienceLabel}</dt>
+                      <dd>{copy.audience.join(" · ")}</dd>
+                    </div>
+                  </dl>
+                  <div className="app-card-foot">
+                    <StoreLinks app={app} soonLabel={apps.soonLabel} />
+                    <Link href={`/apps/${page.slug}/`} className="app-more">
+                      {apps.detailsLabel} <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                </article>
+              </Reveal>
             );
           })}
         </div>

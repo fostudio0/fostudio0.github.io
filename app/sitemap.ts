@@ -3,7 +3,7 @@ import { APP_PAGES } from "@/data/app-pages";
 import { getLocalizedApp } from "@/lib/play-apps";
 
 const SITE = "https://fostudio0.github.io";
-const LAST = new Date("2026-11-20");
+const LAST = new Date("2026-12-12");
 
 export const dynamic = "force-static";
 

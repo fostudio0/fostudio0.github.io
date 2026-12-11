@@ -23,29 +23,17 @@ export type Messages = {
   apps: {
     title: string;
     subtitle: string;
-    storeLabel: string;
     detailsLabel: string;
+    whatLabel: string;
+    whyLabel: string;
+    audienceLabel: string;
+    soonLabel: string;
     reviewsLabel: string;
     downloadsLabel: string;
   };
-  site: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    appsStat: string;
-    categoriesStat: string;
-    sectionTitle: string;
-    allOnPlay: string;
-    footerPrefix: string;
-    footerSuffix: string;
-  };
   appPage: {
     backHome: string;
-    download: string;
     featuresTitle: string;
-    screenshotsTitle: string;
-    screenshotAlt: string;
-    audienceTitle: string;
     ctaTitle: string;
     otherAppsTitle: string;
     legalDocuments: string;
@@ -66,7 +54,7 @@ const messages: Record<Locale, Messages> = {
   tr: {
     meta: {
       title: "FO Studio — Mobil uygulama stüdyosu",
-      description: "Android uygulamaları tasarlayan ve geliştiren bağımsız stüdyo.",
+      description: "Android ve iOS uygulamaları tasarlayan ve geliştiren bağımsız stüdyo.",
     },
     header: {
       brand: "FO Studio",
@@ -76,10 +64,10 @@ const messages: Record<Locale, Messages> = {
         "Basit, güçlü ve\ninsana yakın uygulamalar.",
         "Hayal ettiğiniz deneyimleri\ngerçeğe dönüştürüyoruz.",
         "Wear OS'ten üretkenliğe,\nher gün için uygulamalar.",
-        "Android'de güvenilir\nve özenli deneyimler.",
+        "Android ve iOS'ta\nözenli deneyimler.",
       ],
       subtitle:
-        "FO Studio; Wear OS, üretkenlik ve günlük alışkanlıklar için Android deneyimleri geliştirir.",
+        "FO Studio, günlük hayattaki küçük sorunları çözen Android, iOS ve Wear OS uygulamaları geliştirir.",
       cta: "Uygulamaları keşfet",
       statsLabels: {
         apps: "Uygulama",
@@ -90,32 +78,19 @@ const messages: Record<Locale, Messages> = {
     },
     apps: {
       title: "Uygulamalarımız",
-      subtitle: "Google Play'de yayında olan projelerimiz.",
-      storeLabel: "Google Play'de aç",
+      subtitle: "Her biri tek bir sorunu çözmek için yapıldı.",
+      whatLabel: "Ne işe yarar?",
+      whyLabel: "Neden yaptık?",
+      audienceLabel: "Kimler için?",
+      soonLabel: "Yakında",
       detailsLabel: "Uygulamayı incele",
       reviewsLabel: "değerlendirme",
       downloadsLabel: "indirme",
     },
-    site: {
-      eyebrow: "Android · Wear OS uygulamaları",
-      title: "Günlük hayatı kolaylaştıran uygulamalar",
-      subtitle:
-        "Güvenli internetten tarla takibine, araç bakımından alışkanlık takibine ve oyunlara kadar her biri tek bir işi iyi yapmak için tasarlandı.",
-      appsStat: "uygulama",
-      categoriesStat: "kategori",
-      sectionTitle: "Uygulamalar",
-      allOnPlay: "Google Play'de tümü →",
-      footerPrefix: "Tüm uygulamalar",
-      footerSuffix: "'de",
-    },
     appPage: {
       backHome: "Tüm uygulamalar",
-      download: "Google Play'den indir",
       featuresTitle: "Neler yapabilirsiniz?",
-      screenshotsTitle: "Ekran görüntüleri",
-      screenshotAlt: "ekran görüntüsü",
-      audienceTitle: "Kimler için?",
-      ctaTitle: "şimdi Google Play'de",
+      ctaTitle: "uygulamasını deneyin",
       otherAppsTitle: "Diğer uygulamalarımız",
       legalDocuments: "Yasal Belgeler",
     },
@@ -127,7 +102,7 @@ const messages: Record<Locale, Messages> = {
   en: {
     meta: {
       title: "FO Studio — Mobile app studio",
-      description: "Independent studio designing and building Android applications.",
+      description: "Independent studio designing and building Android and iOS apps.",
     },
     header: {
       brand: "FO Studio",
@@ -137,10 +112,10 @@ const messages: Record<Locale, Messages> = {
         "Simple, powerful,\nhuman-centered apps.",
         "Turning the experiences\nyou imagine into reality.",
         "From Wear OS to productivity,\napps for everyday life.",
-        "Reliable, thoughtful\nAndroid experiences.",
+        "Thoughtful experiences\non Android and iOS.",
       ],
       subtitle:
-        "FO Studio builds Android experiences for Wear OS, productivity, and everyday habits.",
+        "FO Studio builds Android, iOS and Wear OS apps that solve small everyday problems.",
       cta: "Explore apps",
       statsLabels: {
         apps: "Apps",
@@ -151,32 +126,19 @@ const messages: Record<Locale, Messages> = {
     },
     apps: {
       title: "Our apps",
-      subtitle: "Projects currently live on Google Play.",
-      storeLabel: "Open on Google Play",
+      subtitle: "Each one is built to solve a single problem.",
+      whatLabel: "What does it do?",
+      whyLabel: "Why we built it",
+      audienceLabel: "Who is it for?",
+      soonLabel: "Coming soon",
       detailsLabel: "View app",
       reviewsLabel: "reviews",
       downloadsLabel: "downloads",
     },
-    site: {
-      eyebrow: "Android · Wear OS apps",
-      title: "Apps that make everyday life easier",
-      subtitle:
-        "From safer browsing to field tracking, vehicle care, habit building and games, each one is designed to do one job well.",
-      appsStat: "apps",
-      categoriesStat: "categories",
-      sectionTitle: "Apps",
-      allOnPlay: "All on Google Play →",
-      footerPrefix: "All apps are on",
-      footerSuffix: "",
-    },
     appPage: {
       backHome: "All apps",
-      download: "Get it on Google Play",
       featuresTitle: "What you can do",
-      screenshotsTitle: "Screenshots",
-      screenshotAlt: "screenshot",
-      audienceTitle: "Who it's for",
-      ctaTitle: "is on Google Play now",
+      ctaTitle: "is ready to try",
       otherAppsTitle: "More apps",
       legalDocuments: "Legal Documents",
     },

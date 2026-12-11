@@ -1,16 +1,17 @@
 {
-  "fetchedAt": "2026-11-23T07:55:56.265Z",
+  "fetchedAt": "2026-12-11T23:18:05.899Z",
   "developerUrl": "https://play.google.com/store/apps/dev?id=6929581014777072329",
   "totals": {
     "apps": 5,
     "totalDownloads": 20012,
-    "totalRatings": 478,
+    "totalRatings": 477,
     "avgScore": 3.2
   },
   "apps": [
     {
       "appId": "com.ferhatozcelik.agropulse",
       "href": "https://play.google.com/store/apps/details?id=com.ferhatozcelik.agropulse",
+      "iosHref": null,
       "icon": "https://play-lh.googleusercontent.com/ULzGIXkh8n6gR1D3UyCWecvu9xTFP_p98KzF3-Ll-40YpKAMKuaLpXWkzodQcA0T738KU73-075v69hACOSbq2g",
       "alt": "AgroPulse: Smart Farm Tracker",
       "en": {
@@ -33,6 +34,7 @@
     {
       "appId": "com.ferhatozcelik.mycodes",
       "href": "https://play.google.com/store/apps/details?id=com.ferhatozcelik.mycodes",
+      "iosHref": "https://apps.apple.com/app/id6841861934",
       "icon": "https://play-lh.googleusercontent.com/mA7RnjCR9LDWejgFrhcMUEW7cWZ1gLf7Hg_akT4bUOcAijHgVSCZxWGqpyj-cDVXPbuYWjQy6qAy-o_7-yPjuL8",
       "alt": "My Codes – QR Code & Scanner",
       "en": {
@@ -55,14 +57,15 @@
     {
       "appId": "ferhatozcelik.zincirikirma",
       "href": "https://play.google.com/store/apps/details?id=ferhatozcelik.zincirikirma",
+      "iosHref": null,
       "icon": "https://play-lh.googleusercontent.com/V30f5M9DkOEq2I1hRXrquuZxxDttONAZG7YIWVe9b1WbSDxc5RRd6fHA6vIOLqHo7_A63g3RP_b1PanRTP2N",
-      "alt": "Keep the Chain | Goals, Habits",
+      "alt": "Zinciri Kırma: Hedef Takibi",
       "en": {
-        "name": "Keep the Chain | Goals, Habits",
+        "name": "Zinciri Kırma: Hedef Takibi",
         "description": "**Break the Chain | Goals, Habits** is an innovative mobile app designed to revolutionize the way you approach habit management, whether yo…",
         "score": 3.2727273,
         "scoreText": "3.3",
-        "ratings": 400,
+        "ratings": 399,
         "installs": "10,000+"
       },
       "tr": {
@@ -70,13 +73,14 @@
         "description": "**Zinciri Kırma | Hedefler, Alışkanlıklar**, ister yeni alışkanlıklar edinmek ister eskileri bırakmak isteyin, alışkanlık yönetimi yaklaşım…",
         "score": 3.82,
         "scoreText": "3,8",
-        "ratings": 400,
+        "ratings": 399,
         "installs": "10.000+"
       }
     },
     {
       "appId": "com.ferhatozcelik.ulgen",
       "href": "https://play.google.com/store/apps/details?id=com.ferhatozcelik.ulgen",
+      "iosHref": null,
       "icon": "https://play-lh.googleusercontent.com/NaJg5dyS_ibDKLTTqLZzz5vMg_Vq3rQnUXCo193JaNV7WPP42GggRW1hbNitdXhnPqcOcTkz_pTtoicbr4zrZfM",
       "alt": "Ulgen – Secure Link Protection",
       "en": {
@@ -99,6 +103,7 @@
     {
       "appId": "com.tulparim",
       "href": "https://play.google.com/store/apps/details?id=com.tulparim",
+      "iosHref": null,
       "icon": "https://play-lh.googleusercontent.com/7ZW9e2v1AewYknbGGQeLXrnsH9XGB6qeQXB11X83o7aIXPQynf7NQaX5Mp90FPB-h-fH-RAHkWdDQWTws_VZ",
       "alt": "Tulparım",
       "en": {
@@ -110,8 +115,8 @@
         "installs": "1+"
       },
       "tr": {
-        "name": "Tulparım",
-        "description": "Tulparım, aracınızın bakım geçmişini tek bir QR kodda toplayan dijital servis defteridir. Bireysel sürücüler için: • Tüm bakım kayıtlarını…",
+        "name": "Tulparım: Araç Bakım Takibi",
+        "description": "Tulparım, araç bakım takibini kolaylaştıran dijital bir servis defteridir. Aracınızın bakım geçmişini tek bir QR kodda toplar; servis kayıt…",
         "score": null,
         "scoreText": null,
         "ratings": null,
