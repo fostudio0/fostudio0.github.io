@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/HeroSection";
 import { Reveal } from "@/components/Reveal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { StoreLinks } from "@/components/StoreLinks";
+import { SupportSection } from "@/components/SupportSection";
 import { getAppPageBySlug } from "@/data/app-pages";
 import { useLocale } from "@/i18n/locale-context";
 
@@ -115,6 +116,14 @@ export function AppDetailPage({ slug }: AppDetailPageProps) {
                   </a>
                 </>
               ) : null}
+              {page.privacyUrl ? (
+                <>
+                  {" · "}
+                  <a href={page.privacyUrl[locale]} target="_blank" rel="noopener noreferrer">
+                    {strings.privacyPolicy}
+                  </a>
+                </>
+              ) : null}
             </p>
           </Reveal>
 
@@ -130,6 +139,7 @@ export function AppDetailPage({ slug }: AppDetailPageProps) {
             ))}
           </div>
         </section>
+        <SupportSection support={messages.support} />
       </main>
       <SiteFooter footer={messages.footer} />
     </div>

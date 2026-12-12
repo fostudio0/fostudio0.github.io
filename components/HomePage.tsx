@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { AppsSection } from "@/components/AppsSection";
 import { HeroSection, type HeroStat, SiteHeader } from "@/components/HeroSection";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SupportSection } from "@/components/SupportSection";
 import { getAppPageByAppId } from "@/data/app-pages";
 import { useLocale } from "@/i18n/locale-context";
 import { getTotals } from "@/lib/play-apps";
@@ -53,6 +54,7 @@ export function HomePage() {
           </div>
         </div>
         <AppsSection apps={messages.apps} locale={locale} />
+        <SupportSection support={messages.support} />
       </main>
       <SiteFooter footer={messages.footer} />
     </div>

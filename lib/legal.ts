@@ -29,7 +29,7 @@ export type LegalIndex = {
 const LEGAL_ORIGIN = "https://jcqkznspriizdmsbjvvj.supabase.co";
 const LEGAL_PACKAGE = "fostudio0.github.io";
 const TTL_MS = 72 * 60 * 60 * 1000;
-const CACHE_KEY = "fo-studio-legal-cache";
+const CACHE_KEY = "fo-studio-legal-cache-v2";
 
 type CacheEntry = {
   fetchedAt: number;

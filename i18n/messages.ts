@@ -37,6 +37,13 @@ export type Messages = {
     ctaTitle: string;
     otherAppsTitle: string;
     legalDocuments: string;
+    privacyPolicy: string;
+  };
+  support: {
+    title: string;
+    subtitle: string;
+    developerLabel: string;
+    emailLabel: string;
   };
   footer: {
     legalDocuments: string;
@@ -93,6 +100,13 @@ const messages: Record<Locale, Messages> = {
       ctaTitle: "uygulamasını deneyin",
       otherAppsTitle: "Diğer uygulamalarımız",
       legalDocuments: "Yasal Belgeler",
+      privacyPolicy: "Gizlilik Politikası",
+    },
+    support: {
+      title: "Destek",
+      subtitle: "Sorularınız, geri bildiriminiz veya hesap silme talebiniz için bize e-posta gönderin.",
+      developerLabel: "Geliştirici",
+      emailLabel: "E-posta",
     },
     footer: {
       legalDocuments: "Yasal Belgeler",
@@ -141,6 +155,13 @@ const messages: Record<Locale, Messages> = {
       ctaTitle: "is ready to try",
       otherAppsTitle: "More apps",
       legalDocuments: "Legal Documents",
+      privacyPolicy: "Privacy Policy",
+    },
+    support: {
+      title: "Support",
+      subtitle: "E-mail us with questions, feedback or an account deletion request.",
+      developerLabel: "Developer",
+      emailLabel: "E-mail",
     },
     footer: {
       legalDocuments: "Legal Documents",
